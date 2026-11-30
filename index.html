@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOTO Robot - Supporto / Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="lang_bar">
+	<button type="button" data-lang="it">IT</button>
+	<button type="button" data-lang="en">EN</button>
+</div>
+
+<img class="icon" src="icon.png" alt="" onerror="this.remove()">
+
+<h1>GOTO ROBOT<span class="cursor">_</span></h1>
+<p lang="it">Per iOS e macOS · gratuito · funziona offline</p>
+<p lang="en">For iOS and macOS · free · works offline</p>
+
+<p lang="it">Un gioco di logica che è anche un'introduzione alla programmazione: con istruzioni in stile BASIC anni '70 impari a usare sequenze, condizioni, cicli e variabili, e a trovare gli errori nel tuo programma.</p>
+<p lang="en">A logic game that is also an introduction to programming: with 1970s BASIC-style instructions you learn to use sequences, conditions, loops and variables, and to find the bugs in your program.</p>
+
+<h2 lang="it">Supporto</h2>
+<h2 lang="en">Support</h2>
+<p lang="it">Per problemi, domande o suggerimenti scrivi a <a href="mailto:gr.softdev@icloud.com">gr.softdev@icloud.com</a>.<br>
+Se segnali un problema, indica il dispositivo, la versione del sistema e il livello in cui succede.</p>
+<p lang="en">For problems, questions or suggestions, write to <a href="mailto:gr.softdev@icloud.com">gr.softdev@icloud.com</a>.<br>
+When reporting a problem, please include your device, system version and the level where it happens.</p>
+
+<h2 lang="it">Privacy</h2>
+<h2 lang="en">Privacy</h2>
+<p lang="it">GOTO Robot non raccoglie nessun dato: niente analytics, tracking o account. <a href="privacy.html">Informativa sulla privacy</a></p>
+<p lang="en">GOTO Robot collects no data: no analytics, no tracking, no accounts. <a href="privacy.html">Privacy policy</a></p>
+
+<footer>READY.</footer>
+
+<script>
+// lingua: scelta salvata, altrimenti quella del browser
+const buttons = document.querySelectorAll(".lang_bar button");
+function set_lang(lang) {
+	document.documentElement.lang = lang;
+	buttons.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+	try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+buttons.forEach(b => b.addEventListener("click", () => set_lang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) {}
+set_lang(saved || (navigator.language.startsWith("it") ? "it" : "en"));
+</script>
+</body>
+</html>

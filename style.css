@@ -1,0 +1,64 @@
+/* GOTO Robot - monitor a fosfori anni '70: solo verde e ambra */
+:root {
+	--bg: #070b07;
+	--green: #33ff66;
+	--green_dim: #1f9e40;
+	--amber: #ffb000;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+	margin: 0 auto;
+	max-width: 46rem;
+	padding: 2rem 1.25rem 3rem;
+	color: var(--green);
+	font: 16px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+	text-shadow: 0 0 4px rgba(51, 255, 102, 0.45);
+}
+
+/* scanline leggere sopra tutto, non bloccano i clic */
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+
+h1, h2, .accent { color: var(--amber); text-shadow: 0 0 5px rgba(255, 176, 0, 0.5); }
+h1 { font-size: 1.8rem; margin: 0.5rem 0 0.25rem; letter-spacing: 0.1em; }
+h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+h2::before { content: "> "; }
+
+a { color: var(--amber); }
+a:hover, a:focus { background: var(--amber); color: var(--bg); text-shadow: none; outline: none; }
+
+ul { padding-left: 1.5rem; }
+li::marker { content: "* "; color: var(--green_dim); }
+
+.icon { display: block; width: 96px; height: 96px; border-radius: 22%; margin-bottom: 1rem; }
+
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+/* selettore lingua */
+.lang_bar { text-align: right; margin-bottom: 1rem; }
+.lang_bar button {
+	font: inherit;
+	color: var(--green_dim);
+	background: none;
+	border: 1px solid var(--green_dim);
+	padding: 0.1rem 0.6rem;
+	cursor: pointer;
+}
+.lang_bar button.active { color: var(--bg); background: var(--amber); border-color: var(--amber); text-shadow: none; }
+
+/* mostra solo la lingua attiva */
+html:lang(it) [lang="en"] { display: none; }
+html:lang(en) [lang="it"] { display: none; }
+
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px dashed var(--green_dim); color: var(--green_dim); font-size: 0.85rem; }
